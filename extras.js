@@ -13,7 +13,8 @@
   const set = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
   // Inside the Android app (support.js remembers it), or installed as an app on a desktop/phone.
   const inPlayApp = get('liy-play-app') === '1';
-  const asApp = inPlayApp || matchMedia('(display-mode: standalone)').matches;
+  // The exit question is for Android's Back button only: in a desktop window (Microsoft Store) Back can't close the app.
+  const asApp = inPlayApp;
   const atHome = () => !$('home').hidden;
 
   const css = document.createElement('style');
